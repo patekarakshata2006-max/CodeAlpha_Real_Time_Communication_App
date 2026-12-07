@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connectly | Meeting Room</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/meeting.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="meeting-page">
+
+    <header class="meeting-header">
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">C</span>
+            <span>Connectly</span>
+        </a>
+
+        <span class="meeting-status">● Meeting Room</span>
+        <span id="meetingId" class="meeting-id"></span>
+    </header>
+
+    <main class="meeting-main">
+
+        <section class="video-grid" id="videoGrid">
+
+            <!-- Local participant -->
+            <div class="video-tile local-tile" id="localTile">
+
+                <video id="localVideo" autoplay muted playsinline></video>
+
+                <div class="video-placeholder" id="localPlaceholder">
+                    <span>👤</span>
+                    <p>You</p>
+                </div>
+
+                <span class="participant-name" id="localParticipantName">
+                    You
+                </span>
+
+            </div>
+
+            <!-- Remote participant tiles are created dynamically by JavaScript -->
+
+        </section>
+<section class="chat-panel" id="chatPanel">
+    <h3>Live Chat</h3>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Type a message..."
+        >
+        <button id="sendChatButton">Send</button>
+    </div>
+</section>
+<section class="whiteboard-panel" id="whiteboardPanel">
+    <h3>Collaborative Whiteboard</h3>
+
+    <div class="whiteboard-toolbar">
+        <button id="clearWhiteboard">Clear Board</button>
+    </div>
+
+    <canvas id="whiteboardCanvas" width="1000" height="550"></canvas>
+</section>
+        <section class="meeting-controls">
+
+            <button id="micButton" class="control-button">
+                🎙️ Mic
+            </button>
+
+            <button id="cameraButton" class="control-button">
+                📹 Camera
+            </button>
+
+            <button id="screenButton" class="control-button">
+                🖥️ Share Screen
+            </button>
+
+            <button id="renameButton" class="control-button">
+                ✏️ Rename
+            </button>
+
+            <button id="leaveButton" class="control-button leave-button">
+                📞 Leave
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="js/meeting.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/screen-share.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/whiteboard.js"></script>
+    <script src="js/file-sharing.js"></script>
+
+</body>
+</html>
